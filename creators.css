@@ -1,0 +1,105 @@
+.page-wrap { padding-top: 90px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid rgba(240,230,211,0.04);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.gallery-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212,160,23,0.12);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.gallery-card .img-wrap {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+
+.gallery-card .img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s;
+}
+
+.gallery-card:hover .img-wrap img {
+  transform: scale(1.08);
+}
+
+.gallery-card .img-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(0deg, rgba(13,13,26,0.8) 0%, transparent 50%);
+}
+
+.gallery-card .overlay-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  padding: 5px 14px;
+  font-size: 0.65rem;
+  border-radius: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+.gallery-card:nth-child(1) .overlay-badge { background: rgba(192,57,43,0.85); color: white; }
+.gallery-card:nth-child(2) .overlay-badge { background: rgba(26,26,62,0.85); color: var(--gold); border: 1px solid rgba(212,160,23,0.2); }
+.gallery-card:nth-child(3) .overlay-badge { background: rgba(212,160,23,0.85); color: var(--dark); }
+.gallery-card:nth-child(4) .overlay-badge { background: rgba(139,26,19,0.85); color: white; }
+
+.gallery-card .info-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px;
+  z-index: 2;
+}
+
+.gallery-card .info-overlay h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--text);
+  margin-bottom: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.gallery-card .info-overlay .sub {
+  font-size: 0.78rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.gallery-card .info-overlay p {
+  font-size: 0.82rem;
+  color: rgba(240,230,211,0.7);
+  line-height: 1.7;
+  margin-top: 10px;
+  max-height: 0;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.gallery-card:hover .info-overlay p {
+  max-height: 200px;
+}
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-card .img-wrap { height: 240px; }
+}

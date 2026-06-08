@@ -1,0 +1,153 @@
+.page-wrap { padding-top: 90px; }
+
+/* city hero section - full width background */
+.city-block {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  height: 100vh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.city-block:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.city-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.city-block::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+.city-block:nth-child(even)::after {
+  background: linear-gradient(225deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+.city-content {
+  position: relative;
+  z-index: 2;
+  padding: 60px;
+  max-width: 600px;
+}
+
+.city-block:nth-child(even) .city-content {
+  text-align: right;
+}
+
+.city-name-jp {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  color: var(--text);
+  letter-spacing: 12px;
+  line-height: 1.1;
+  text-shadow: 4px 4px 0 var(--primary);
+}
+
+.city-name-en {
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  font-weight: 300;
+}
+
+.city-era {
+  display: inline-block;
+  background: rgba(192,57,43,0.2);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(192,57,43,0.3);
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: var(--primary);
+  letter-spacing: 2px;
+  margin: 12px 0 20px;
+}
+
+.city-desc {
+  font-size: 0.92rem;
+  color: rgba(240,230,211,0.75);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+.city-block:nth-child(even) .city-desc {
+  margin-left: auto;
+}
+
+.city-facts {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.city-block:nth-child(even) .city-facts {
+  justify-content: flex-end;
+}
+
+.city-fact {
+  background: rgba(13,13,26,0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(240,230,211,0.06);
+  border-radius: 12px;
+  padding: 12px 20px;
+  text-align: center;
+  min-width: 100px;
+}
+
+.city-fact .num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--gold);
+  font-weight: 900;
+}
+
+.city-fact .lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.city-highlights {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.city-block:nth-child(even) .city-highlights {
+  justify-content: flex-end;
+}
+
+.city-highlight {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: rgba(13,13,26,0.4);
+  backdrop-filter: blur(4px);
+  padding: 4px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(240,230,211,0.06);
+}
+
+@media (max-width: 768px) {
+  .city-content { padding: 40px 24px; }
+  .city-name-jp { font-size: clamp(2.5rem, 10vw, 4rem); letter-spacing: 6px; }
+  .city-facts { gap: 12px; }
+  .city-fact { min-width: 80px; padding: 8px 14px; }
+  .city-fact .num { font-size: 1.1rem; }
+}
